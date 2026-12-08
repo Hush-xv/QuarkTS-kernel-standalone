@@ -1,0 +1,4 @@
+# qresponse - standalone module
+# build and run the example:
+gcc -std=c99 -I. qclock.c qioutils.c qresponse.c qstimers.c example.c -o example
+./example

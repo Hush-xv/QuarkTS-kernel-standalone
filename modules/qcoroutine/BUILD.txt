@@ -1,0 +1,4 @@
+# qcoroutine - standalone module
+# build and run the example:
+gcc -std=c99 -I. qclock.c qcoroutine.c qstimers.c example.c -o example
+./example

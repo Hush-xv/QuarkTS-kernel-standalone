@@ -1,0 +1,36 @@
+/* qlists standalone check.
+ * Build: gcc -std=c99 -I. qlists.c example.c -o example
+ */
+#include "qlists.h"
+#include <stdio.h>
+
+typedef struct {
+    qList_Node_t node;   /* must be embedded to link the node */
+    int v;
+} Item_t;
+
+int main( void ) {
+    qList_t l;
+    Item_t a, b, c;
+    qBool_t ok;
+
+    a.v = 1; b.v = 2; c.v = 3;
+
+    ok = qList_Initialize( &l );
+    (void)printf( "initialize: %d\n", (int)ok );
+
+    (void)qList_Insert( &l, &a.node, QLIST_AT_BACK );
+    (void)qList_Insert( &l, &b.node, QLIST_AT_BACK );
+    (void)qList_Insert( &l, &c.node, QLIST_AT_BACK );
+    (void)printf( "length after 3 inserts: %u\n", (unsigned)qList_Length( &l ) );
+
+    ok = qList_IsMember( &l, &b.node );
+    (void)printf( "b is member: %d\n", (int)ok );
+    if( !ok ) return 2;
+
+    (void)qList_RemoveItself( &b.node );
+    (void)printf( "length after remove: %u\n", (unsigned)qList_Length( &l ) );
+    (void)printf( "empty before purge: %d\n", (int)qList_IsEmpty( &l ) );
+
+    return ( qList_Length( &l ) == 2u ) ? 0 : 3;
+}

@@ -1,0 +1,4 @@
+# qtrace - standalone module
+# build and run the example (qclock.c required: qtrace.c reads qClock_GetTick):
+gcc -std=c99 -I. qtrace.c qioutils.c qclock.c example.c -o example
+./example

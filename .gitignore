@@ -1,0 +1,19 @@
+# build artifacts
+*.o
+*.a
+*.elf
+*.bin
+*.hex
+*.map
+smoke_test
+smoke_test.exe
+modules/*/example
+modules/*/example_bin
+modules/*/example_bin.exe
+
+# editor / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

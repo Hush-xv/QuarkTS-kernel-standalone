@@ -1,0 +1,4 @@
+# qatcli - standalone module
+# build and run the example:
+gcc -std=c99 -I. qatcli.c qioutils.c example.c -o example
+./example

@@ -1,0 +1,4 @@
+# qcritical - standalone module
+# build and run the example:
+gcc -std=c99 -I. qcritical.c example.c -o example
+./example

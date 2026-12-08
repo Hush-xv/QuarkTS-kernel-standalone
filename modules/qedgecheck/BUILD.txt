@@ -1,0 +1,4 @@
+# qedgecheck - standalone module
+# build and run the example:
+gcc -std=c99 -I. qclock.c qedgecheck.c example.c -o example
+./example

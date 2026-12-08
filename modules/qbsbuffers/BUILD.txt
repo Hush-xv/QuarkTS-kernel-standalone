@@ -1,0 +1,4 @@
+# qbsbuffers - standalone module
+# build and run the example:
+gcc -std=c99 -I. qbsbuffers.c example.c -o example
+./example

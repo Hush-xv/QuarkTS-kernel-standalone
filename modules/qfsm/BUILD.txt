@@ -1,0 +1,5 @@
+# qfsm - standalone module
+# compile/link check only: the FSM engine is driven by the kernel task machinery
+# build and run the example:
+gcc -std=c99 -I. qclock.c qcritical.c qfsm.c qqueues.c qstimers.c example.c -o example
+./example

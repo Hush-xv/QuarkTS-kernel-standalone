@@ -14,7 +14,7 @@ static void CLI_PutChar( void *arg, const char c ) {
     (void)putchar( (int)c );
 }
 
-static qATCLI_Response_t TEST_Callback( qATCLI_Handler_t h ) {
+static qATCLI_Response_t Test_Callback( qATCLI_Handler_t h ) {
     (void)h;
     return qATCLI_OK;
 }
@@ -22,18 +22,18 @@ static qATCLI_Response_t TEST_Callback( qATCLI_Handler_t h ) {
 int main( void ) {
     qATCLI_t cli;
     char cmdLine[] = "TEST";
-    qATCLI_Response_t r;
+    qATCLI_Response_t result;
 
     if( !qATCLI_Setup( &cli, CLI_PutChar, inBuf, sizeof( inBuf ), outBuf, sizeof( outBuf ) ) ) {
         (void)printf( "qatcli fail: Setup returned qFalse\n" );
         return 1;
     }
-    if( !qATCLI_CmdSubscribe( &cli, &testCmd, "TEST", TEST_Callback, (qATCLI_Options_t)0u, NULL ) ) {
+    if( !qATCLI_CmdSubscribe( &cli, &testCmd, "TEST", Test_Callback, (qATCLI_Options_t)0u, NULL ) ) {
         (void)printf( "qatcli fail: CmdSubscribe returned qFalse\n" );
         return 2;
     }
-    r = qATCLI_Exec( &cli, cmdLine );
-    (void)printf( "\nExec returned %d (qATCLI_OK=%d)\n", (int)r, (int)qATCLI_OK );
+    result = qATCLI_Exec( &cli, cmdLine );
+    (void)printf( "\nExec returned %d (qATCLI_OK=%d)\n", (int)result, (int)qATCLI_OK );
 
-    return ( r == qATCLI_OK ) ? 0 : 3;
+    return ( result == qATCLI_OK ) ? 0 : 3;
 }

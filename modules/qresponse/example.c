@@ -10,23 +10,23 @@
 static char rxBuffer[ 64 ];
 
 int main( void ) {
-    qResponse_t r;
+    qResponse_t resp;
     qBool_t got;
 
-    if( !qResponse_Setup( &r, rxBuffer, sizeof( rxBuffer ) ) ) {
+    if( !qResponse_Setup( &resp, rxBuffer, sizeof( rxBuffer ) ) ) {
         (void)printf( "qresponse fail: Setup returned qFalse\n" );
         return 1;
     }
 
     /* 1) arm the expected pattern */
-    (void)qResponse_Received( &r, "OK", 2u );
+    (void)qResponse_Received( &resp, "OK", 2u );
 
     /* 2) chars delivered by the ISR */
-    (void)qResponse_ISRHandler( &r, 'O' );
-    (void)qResponse_ISRHandler( &r, 'K' );
+    (void)qResponse_ISRHandler( &resp, 'O' );
+    (void)qResponse_ISRHandler( &resp, 'K' );
 
     /* 3) poll: after a match this call resets the handler and returns qTrue */
-    got = qResponse_Received( &r, "OK", 2u );
+    got = qResponse_Received( &resp, "OK", 2u );
     (void)printf( "pattern \"OK\" %s\n", ( got == qTrue ) ? "received" : "NOT received" );
 
     return ( got == qTrue ) ? 0 : 2;

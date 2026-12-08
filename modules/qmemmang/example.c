@@ -8,7 +8,7 @@ static qUINT8_t poolArea[ 128 ];
 
 int main( void ) {
     qMemMang_Pool_t pool;
-    void *p;
+    void *block;
     size_t before;
 
     if( !qMemMang_Pool_Setup( &pool, poolArea, sizeof( poolArea ) ) ) {
@@ -20,13 +20,13 @@ int main( void ) {
         return 2;
     }
     before = qMemMang_Get_FreeSize( &pool );
-    p = qMalloc( 16u );
+    block = qMalloc( 16u );
     (void)printf( "alloc 16 bytes: ptr=%s, free %u -> %u\n",
-                  ( p != NULL ) ? "ok" : "NULL",
+                  ( block != NULL ) ? "ok" : "NULL",
                   (unsigned)before, (unsigned)qMemMang_Get_FreeSize( &pool ) );
-    if( p == NULL ) return 3;
+    if( block == NULL ) return 3;
 
-    qFree( p );
+    qFree( block );
     (void)printf( "free done, free size restored: %u\n",
                   (unsigned)qMemMang_Get_FreeSize( &pool ) );
 

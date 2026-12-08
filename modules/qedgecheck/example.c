@@ -12,16 +12,16 @@ static qBool_t BSP_ReadReg( const void *p, qBool_t pin ) {
 }
 
 int main( void ) {
-    qEdgeCheck_t ec;
+    qEdgeCheck_t edgeCheck;
     qEdgeCheck_IONode_t node;
     unsigned i;
     qBool_t afterHigh, afterLow;
 
-    if( !qEdgeCheck_Setup( &ec, BSP_ReadReg, (qClock_t)1 ) ) {
+    if( !qEdgeCheck_Setup( &edgeCheck, BSP_ReadReg, (qClock_t)1 ) ) {
         (void)printf( "qedgecheck fail: Setup returned qFalse\n" );
         return 1;
     }
-    if( !qEdgeCheck_Add_Node( &ec, &node, (void*)&fakeReg, (qBool_t)0 ) ) {
+    if( !qEdgeCheck_Add_Node( &edgeCheck, &node, (void*)&fakeReg, (qBool_t)0 ) ) {
         (void)printf( "qedgecheck fail: Add_Node returned qFalse\n" );
         return 2;
     }
@@ -30,14 +30,14 @@ int main( void ) {
     fakeReg = 1u;  /* pin goes high */
     for( i = 0u; i < 3u; ++i ) {
         qClock_SysTick();
-        (void)qEdgeCheck_Update( &ec );
+        (void)qEdgeCheck_Update( &edgeCheck );
     }
     afterHigh = qEdgeCheck_Get_NodeStatus( &node );
 
     fakeReg = 0u;  /* pin goes low */
     for( i = 0u; i < 3u; ++i ) {
         qClock_SysTick();
-        (void)qEdgeCheck_Update( &ec );
+        (void)qEdgeCheck_Update( &edgeCheck );
     }
     afterLow = qEdgeCheck_Get_NodeStatus( &node );
 
